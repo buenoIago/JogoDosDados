@@ -1,4 +1,5 @@
-﻿using System.Security.Cryptography;
+﻿using System.Drawing;
+using System.Security.Cryptography;
 
 class Program
 {
@@ -7,28 +8,40 @@ class Program
         const int LinhaChegada = 30;
         const int avancoExtra = 3;
         const int PenalidadeRecuo = 2;
+        bool jogoEstaEmAndamento = true;
+
+        Console.Clear();
+        Console.WriteLine("------------------------------");
+        Console.WriteLine("Jogo dos Dados");
+        Thread.Sleep(1000);
+        Console.WriteLine("Carregando o jogo...");
+        Thread.Sleep(2000);
+
         while (true)
         {
-            int posicaoJogador = 0;
-            int posicaoComputador = 0;
-            bool jogoEstaEmAndamento = true;
+            if (jogoEstaEmAndamento)
+            {
+                turnoJogador();
+                turnoComputador();
+            }
+            else
+                desejaContinuar();
+        }
 
+        static void turnoJogador(int posicaoJogador = 0, bool jogoEstaEmAndamento = true)
+        {
             while (jogoEstaEmAndamento)
             {
-                Console.Clear();
-                Console.WriteLine("------------------------------");
-                Console.WriteLine("Jogo dos Dados");
-                Thread.Sleep(1000);
-                Console.WriteLine("Carregando o jogo...");  
-                Thread.Sleep(2000);
+                Console.ForegroundColor = ConsoleColor.Blue;
                 Console.WriteLine("------------------------------");
                 Console.WriteLine("Rodada do Jogador");
                 Console.WriteLine("------------------------------");
+                Console.ResetColor();
 
                 Console.Write("Pressione ENTER para lançar o dado... ");
                 Console.ReadLine();
 
-                int resultadoJogador = RandomNumberGenerator.GetInt32(1,7);
+                int resultadoJogador = RandomNumberGenerator.GetInt32(1, 7);
 
                 Console.WriteLine("------------------------------");
                 Console.WriteLine($"O número sorteado foi {resultadoJogador}");
@@ -37,7 +50,7 @@ class Program
                 posicaoJogador += resultadoJogador;
 
                 if (posicaoJogador == 5 || posicaoJogador == 10 || posicaoJogador == 15 || posicaoJogador == 25)
-                {        
+                {
                     Console.WriteLine($"\nQUE SORTE! Ganhou um avanço de {avancoExtra} casas");
                     posicaoJogador += avancoExtra;
                     Console.WriteLine($"\nVocê está na posição {posicaoJogador} de {LinhaChegada}");
@@ -59,28 +72,37 @@ class Program
                     Console.ReadLine();
                     continue;
                 }
-                
+
                 Console.Write("\nPressione ENTER para continuar... ");
                 Console.ReadLine();
 
                 Console.Clear();
+                jogoEstaEmAndamento = false;
+            }
+        }
 
+        static void turnoComputador(int posicaoComputador = 0, bool jogoEstaEmAndamento = true)
+        {
+            while (jogoEstaEmAndamento)
+            {
+                Console.ForegroundColor = ConsoleColor.Yellow;
                 Console.WriteLine("------------------------------");
                 Console.WriteLine($"Rodada do Computador");
                 Console.WriteLine("------------------------------");
+                Console.ResetColor();
 
-                int resultadoComputador = RandomNumberGenerator.GetInt32(1,7);
+                int resultadoComputador = RandomNumberGenerator.GetInt32(1, 7);
 
-                Console.WriteLine("------------------------------");
+                Console.WriteLine("\n------------------------------");
                 Console.WriteLine($"O número sorteado foi {resultadoComputador}");
                 Console.WriteLine("------------------------------");
 
                 posicaoComputador += resultadoComputador;
 
-                Console.WriteLine($"\nO computador está na posição {posicaoComputador} de {LinhaChegada}");  
+                Console.WriteLine($"\nO computador está na posição {posicaoComputador} de {LinhaChegada}");
 
                 if (posicaoComputador == 5 || posicaoComputador == 10 || posicaoComputador == 15 || posicaoComputador == 25)
-                {        
+                {
                     Console.WriteLine($"\nQUE SORTE! Ganhou um avanço de {avancoExtra} casas");
                     posicaoComputador += avancoExtra;
                     Console.WriteLine($"\nVocê está na posição {posicaoComputador} de {LinhaChegada}");
@@ -101,13 +123,25 @@ class Program
 
                 Console.Write("\nPressione ENTER para continuar... ");
                 Console.ReadLine();
+                jogoEstaEmAndamento = false;
             }
- 
-            Console.WriteLine("Deseja continuar? (s/N)");
-            string? opcaoContinuar = Console.ReadLine()?.ToUpper();
+        }
 
-            if (opcaoContinuar != "S")
-            break;
+        static bool desejaContinuar()
+        {
+            Console.WriteLine("Deseja jogar novamente? (s/n)");
+            string? opcaoContinuar = Console.ReadLine();
+
+            if (opcaoContinuar?.ToUpper() != "S")
+            {
+                Thread.Sleep(750);
+                Console.WriteLine("--------------------------------------------------");
+                Console.WriteLine("Encerrando o programa. Até mais...");
+                Console.WriteLine("--------------------------------------------------");
+                return false;
+            }
+
+            return true;
         }
     }
 }
