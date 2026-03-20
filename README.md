@@ -1,5 +1,7 @@
 # 🎲 Jogo dos dados 🎲
 
+   ![](./.docs/WindowsTerminal_LyjB61ofBS.gif)
+
    Este jogo de dados foi desenvolvido em C# e executado no Console, proporcionando uma experiência simples e interativa. O jogador compete contra o computador em uma corrida até a linha de chegada com elementos de sorte como bônus, penalidades e rodadas extras.
 
    Desenvolvido por Iago, na Academia do Programador
