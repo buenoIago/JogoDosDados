@@ -2,11 +2,12 @@ using System.Security.Cryptography;
 
 static class Jogador
 {      
-    public static int TurnoJogador(
-        int posicaoJogador,
-        int LinhaChegada,
-        int avancoExtra,
-        int PenalidadeRecuo)
+    public static int posicao = 0;
+    private const int LinhaChegada = 30;
+    private const int avancoExtra = 3;
+    private const int PenalidadeRecuo = 2;
+
+    public static int TurnoJogador()
     {
         do
         {
@@ -21,29 +22,29 @@ static class Jogador
             Console.WriteLine($"O número sorteado foi {resultadoJogador}");
             Console.WriteLine("------------------------------");
 
-            posicaoJogador += resultadoJogador;
+            posicao += resultadoJogador;
 
-            Console.WriteLine($"Você está na posição {posicaoJogador} de {LinhaChegada}");
+            Console.WriteLine($"Você está na posição {posicao} de {LinhaChegada}");
 
-            if (posicaoJogador == 5 || posicaoJogador == 10 || posicaoJogador == 15 || posicaoJogador == 25)
+            if (posicao == 5 || posicao == 10 || posicao == 15 || posicao == 25)
             {
                 Console.WriteLine($"\nQUE SORTE! Ganhou um avanço de {avancoExtra} casas");
-                posicaoJogador += avancoExtra;
-                Console.WriteLine($"\nVocê está na posição {posicaoJogador} de {LinhaChegada}");
+                posicao += avancoExtra;
+                Console.WriteLine($"\nVocê está na posição {posicao} de {LinhaChegada}");
                 Console.WriteLine("------------------------------");
             }
-            else if (posicaoJogador == 7 || posicaoJogador == 13 || posicaoJogador == 10)
+            else if (posicao == 7 || posicao == 13 || posicao == 10)
             {
                 Console.WriteLine($"\nQUE AZAR :( Você recebeu uma penalidade de {PenalidadeRecuo} casas");
-                posicaoJogador -= PenalidadeRecuo;
-                Console.WriteLine($"\nVocê está na posição {posicaoJogador} de {LinhaChegada}");
+                posicao -= PenalidadeRecuo;
+                Console.WriteLine($"\nVocê está na posição {posicao} de {LinhaChegada}");
                 Console.WriteLine("------------------------------");
             }
 
-            if (posicaoJogador >= LinhaChegada)
+            if (posicao >= LinhaChegada)
             {
                 Console.ForegroundColor = ConsoleColor.Green;
-                Console.WriteLine($"\nChegou a posição {posicaoJogador}, Parabéns você ganhou!");
+                Console.WriteLine($"\nChegou a posição {posicao}, Parabéns você ganhou!");
                 Console.ResetColor();
 
 
@@ -73,7 +74,11 @@ static class Jogador
 
         } while (true);
 
-        return posicaoJogador;
+        return posicao;
+    }
+    public static bool Venceu()
+    {
+        return posicao >= LinhaChegada;
     }
     private static void ExibirCabecalho()
     {

@@ -3,51 +3,37 @@ class Program
 {
     static void Main(string[] args)
     {
-        const int LinhaChegada = 30;
-        const int avancoExtra = 3;
-        const int PenalidadeRecuo = 2;
 
-        ExecutarPartida(LinhaChegada, avancoExtra, PenalidadeRecuo);
-    }
-    static void ExecutarPartida(
-        int LinhaChegada,
-        int avancoExtra,
-        int PenalidadeRecuo
-    )
-    {
         while (true)
         {
-            int posicaoJogador = 0;
-            int posicaoComputador = 0;
+            InicializarPartida();
+
             while (true)
             {
-                posicaoJogador = Jogador.TurnoJogador(
-                    posicaoJogador, 
-                    LinhaChegada,
-                    avancoExtra,
-                    PenalidadeRecuo
-                );
+                Jogador.TurnoJogador();
 
-                if (posicaoJogador >= LinhaChegada)
+                if (Jogador.Venceu())
                     break;
 
-                posicaoComputador = Computador.TurnoComputador(
-                    posicaoComputador,
-                    LinhaChegada,
-                    avancoExtra,
-                    PenalidadeRecuo
-                );
+                Computador.TurnoComputador();
 
-                if (posicaoComputador >= LinhaChegada)
+                if (Computador.Venceu())
                     break;
             }
+
             if (!JogadorDesejaContinuar())
             {
                 break;
             }
-        }
     }
-    static bool JogadorDesejaContinuar()
+    static void InicializarPartida()
+        {
+           Jogador.posicao = 0;
+           Computador.posicao = 0;
+        }
+
+    }
+        static bool JogadorDesejaContinuar()
     {
 
         Console.WriteLine("Deseja continuar? (s/N)");

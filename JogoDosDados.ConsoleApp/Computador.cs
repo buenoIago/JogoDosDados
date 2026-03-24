@@ -2,12 +2,12 @@ using System.Security.Cryptography;
 
 static class Computador
 {
-    public static int TurnoComputador(
-        int posicaoComputador,
-        int LinhaChegada,
-        int avancoExtra,
-        int PenalidadeRecuo
-    )
+    public static int posicao = 0;
+    private const int LinhaChegada = 30;
+    private const int avancoExtra = 3;
+    private const int PenalidadeRecuo = 2;
+
+    public static int TurnoComputador()
     {
         do
         {
@@ -18,32 +18,32 @@ static class Computador
             Console.WriteLine($"O número sorteado foi {resultadoComputador}");
             Console.WriteLine("------------------------------");
 
-            posicaoComputador += resultadoComputador;
+            posicao += resultadoComputador;
 
-            Console.WriteLine($"O computador está na posição {posicaoComputador} de {LinhaChegada}");
+            Console.WriteLine($"O computador está na posição {posicao} de {LinhaChegada}");
 
-            if (posicaoComputador == 5 || posicaoComputador == 10 || posicaoComputador == 15 || posicaoComputador == 25)
+            if (posicao == 5 || posicao == 10 || posicao == 15 || posicao == 25)
             {
                 Console.WriteLine($"\nComputador ganhou um avanço de {avancoExtra} casas");
-                posicaoComputador += avancoExtra;
-                Console.WriteLine($"\nComputador está na posição {posicaoComputador} de {LinhaChegada}");
+                posicao += avancoExtra;
+                Console.WriteLine($"\nComputador está na posição {posicao} de {LinhaChegada}");
                 Console.WriteLine("------------------------------");
-                Thread.Sleep(2500);
+                Thread.Sleep(1000);
             }
-            else if (posicaoComputador == 7 || posicaoComputador == 13 || posicaoComputador == 10)
+            else if (posicao == 7 || posicao == 13 || posicao == 10)
             {
                 Console.WriteLine($"\nComputador recebeu uma penalidade de {PenalidadeRecuo} casas");
-                posicaoComputador -= PenalidadeRecuo;
-                Console.WriteLine($"\nComputador está na posição {posicaoComputador} de {LinhaChegada}");
+                posicao -= PenalidadeRecuo;
+                Console.WriteLine($"\nComputador está na posição {posicao} de {LinhaChegada}");
                 Console.WriteLine("------------------------------");
                 Thread.Sleep(2500);
             }
             Thread.Sleep(2000);
 
-            if (posicaoComputador >= LinhaChegada)
+            if (posicao >= LinhaChegada)
             {
                 Console.ForegroundColor = ConsoleColor.Red;
-                Console.WriteLine($"\nQUE PENA! O Computador Chegou a posição {posicaoComputador}, o computador ganhou!");
+                Console.WriteLine($"\nQUE PENA! O Computador Chegou a posição {posicao}, o computador ganhou!");
                 Console.ResetColor();
                 Console.WriteLine("------------------------------");
                 break;
@@ -69,7 +69,12 @@ static class Computador
 
         } while (true);
 
-        return posicaoComputador;
+        return posicao;
+    }
+
+    public static bool Venceu()
+    {
+        return posicao >= LinhaChegada;
     }
     private static void ExibirCabecalho()
     {
